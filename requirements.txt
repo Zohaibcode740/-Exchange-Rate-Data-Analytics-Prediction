@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+scikit-learn
+xgboost
+joblib
+torch
+tabm
+tabfm[pytorch]
+jupyter
+ipykernel
