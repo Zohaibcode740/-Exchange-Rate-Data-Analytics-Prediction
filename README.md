@@ -1,128 +1,160 @@
 # Exchange Rate Data Analytics & Prediction
 
-A Python-based project for analysing historical exchange-rate data and comparing machine-learning models. The notebook includes data cleaning, exploratory data analysis (EDA), statistics, correlation analysis, PCA, trend analysis, feature importance, regression, and classification.
+A Python-based data analytics and machine-learning project for exploring historical exchange-rate data and comparing predictive models. The main workflow is provided as a Jupyter notebook and is designed to run in Google Colab or a local Python environment.
 
-> **Scope:** Models predict the next recorded observation in a selected currency series. This is not necessarily the next calendar month's rate and is not a guaranteed market forecast. The notebook includes TabM and an optional TabFM experiment; it does not implement TabNet.
+> **Important:** The models predict the next recorded observation in a selected currency series. That observation is not necessarily the next calendar month, and the output should not be treated as a guaranteed market forecast or financial advice.
 
-## 1. Project files
+## Project files
 
-Keep these files in the same folder:
+Keep the following files together in the project directory:
 
 ```text
-Exchange-Rate-Project/
+Exchange-Rate-Data-Analytics-Prediction/
 ├── Final_project.ipynb
 ├── dataset.csv
-└── Project_Results/       # Created automatically
+├── requirements.txt
+└── Project_Results/       # Generated automatically
 ```
 
-- `Final_project.ipynb` — main project notebook.
-- `dataset.csv` — input dataset (the filename is expected exactly).
-- `Project_Results/` — generated reports, tables, predictions, and plots.
+| File / folder | Description |
+|---|---|
+| `Final_project.ipynb` | Main notebook containing data analysis and model experiments |
+| `dataset.csv` | Historical exchange-rate dataset used as input |
+| `requirements.txt` | Python dependencies for the project |
+| `Project_Results/` | Output folder created by the notebook for reports, tables, predictions, and plots |
 
-## 2. Dataset
+## Dataset
 
-The supplied CSV contains **40,669 rows and 10 columns**, including observation date, exchange-rate value, series identifiers, units, and observation status.
+The supplied CSV contains **40,669 rows and 10 columns**. It includes observation dates, exchange-rate values, series identifiers and names, units, sequence numbers, and observation-status information.
 
-The date and value fields have no missing entries. The optional `Observation Status Comment` field contains missing values. The notebook cleans and prepares the data without creating exchange-rate observations.
+The date and exchange-rate value fields are populated in the supplied dataset. The optional `Observation Status Comment` field may contain blank values. The notebook performs data inspection, cleaning, and preprocessing before analysis.
 
-## 3. Requirements
+The notebook expects the input file to be named exactly:
 
-The notebook is designed for **Google Colab**. A local Python/Jupyter environment can also be used.
+```text
+dataset.csv
+```
 
-Install the required packages:
+## Requirements
+
+- Python 3.9 or later (a compatible Python environment is required by the installed package versions)
+- Jupyter Notebook / JupyterLab, or Google Colab
+- Packages listed in `requirements.txt`
+
+Install the dependencies locally with:
 
 ```bash
-pip install scipy seaborn scikit-learn xgboost tabm
-pip install "tabfm[pytorch]"
+python -m pip install -r requirements.txt
 ```
 
-The project also uses pandas, NumPy, Matplotlib, and PyTorch.
+If you are using Google Colab, run the notebook's installation cells first. Some experiments use PyTorch and the TabM package; the optional TabFM experiment has additional PyTorch-related dependencies. A GPU is optional for the standard scikit-learn workflow, but can be useful for deep-learning-based experiments.
 
-## 4. Run in Google Colab
+## Run in Google Colab
 
 1. Open [Google Colab](https://colab.research.google.com/).
 2. Upload `Final_project.ipynb`.
-3. Upload `dataset.csv` to the Colab Files panel, or place it in Google Drive.
-4. Run the notebook cells from top to bottom, starting with the installation cells.
-5. Run the main workflow before the later model, trend, and feature-importance sections.
-6. Run the TabM and optional TabFM experiments if required.
-7. Find the generated files in `Project_Results/` and download them if needed.
+3. Upload `dataset.csv` using the Colab Files panel, or make it available from Google Drive.
+4. Run the notebook cells in order, starting with the dependency-installation cells.
+5. Complete the main data-analysis workflow before running the later modelling, trend-analysis, and feature-importance sections.
+6. Run the TabM and optional TabFM experiments if you need those additional comparisons.
+7. Find generated outputs in `Project_Results/`.
 
-A GPU is optional for the standard scikit-learn workflows. Use a supported GPU runtime for the TabM experiment when available.
-
-## 5. Run locally
+## Run locally
 
 1. Install Python and Jupyter Notebook.
-2. Place `Final_project.ipynb` and `dataset.csv` in the same folder.
-3. Install the packages listed above, plus the basic libraries if needed:
+2. Clone or download this repository.
+3. Ensure `Final_project.ipynb`, `dataset.csv`, and `requirements.txt` are in the project directory.
+4. Install dependencies:
 
-```bash
-python -m pip install pandas numpy matplotlib jupyter
-```
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-4. Start Jupyter:
+5. Start Jupyter:
 
-```bash
-jupyter notebook
-```
+   ```bash
+   jupyter notebook
+   ```
 
-5. Open the notebook and run the cells in order.
+6. Open `Final_project.ipynb` and execute the cells from top to bottom.
 
-On Windows, if `python` is not recognised, try `py -m pip` after installing Python and enabling **Add Python to PATH**.
+On Windows, use `py -m pip install -r requirements.txt` if the `python` command is not recognised. If package installation fails, check that your Python version is compatible with the package and PyTorch versions you are installing.
 
-## 6. Project workflow
+## Project workflow
 
-The notebook covers:
+The notebook includes the following analysis stages:
 
 - Data loading, inspection, cleaning, and preprocessing
-- Descriptive statistics, visualisations, and correlation analysis
-- PCA and dimensionality reduction
-- Time-series lag feature creation
+- Descriptive statistics and exploratory data analysis (EDA)
+- Data visualisation and correlation analysis
+- Principal Component Analysis (PCA) and dimensionality reduction
+- Time-series lag-feature creation
 - Regression and classification model comparisons
-- Chronological validation and performance metrics
-- Trend analysis and feature importance
+- Chronological train/test evaluation and cross-validation
+- Trend analysis and feature-importance analysis
 - Additional TabM and optional TabFM experiments
 
-## 7. Modelling and evaluation
+## Machine-learning tasks
 
-**Regression:** Predicts the next recorded exchange-rate value. Models include Linear Regression, Decision Tree, Random Forest, Bagging, AdaBoost, Gradient Boosting, SVR, and MLP.
+### Regression
 
-Metrics: MAE, MSE, RMSE, and R².
+The regression task estimates the next recorded exchange-rate value for a selected series.
 
-**Classification:** Predicts whether the next observation increases (`1`) or stays the same/decreases (`0`). A separate three-class direction experiment is also included.
+Models explored include:
 
-Metrics: accuracy, precision, recall, F1-score, and confusion matrix.
+- Linear Regression
+- Decision Tree
+- Random Forest
+- Bagging
+- AdaBoost
+- Gradient Boosting
+- Support Vector Regression (SVR)
+- Multi-Layer Perceptron (MLP)
 
-The main time-series evaluation uses a chronological **80/20 train-test split** and `TimeSeriesSplit`. Random splitting and KFold are demonstrations, not the primary time-series evaluation.
+Regression metrics include **MAE**, **MSE**, **RMSE**, and **R²**.
 
-## 8. Results
+### Classification
 
-The notebook creates `Project_Results/` automatically. Depending on which sections run successfully, it may contain:
+The binary classification task predicts whether the next recorded observation increases (`1`) or stays the same / decreases (`0`). A separate three-class direction experiment is also included.
 
-- Cleaned data and data-quality reports
-- Statistics, correlations, and PCA outputs
+Classification evaluation includes **accuracy**, **precision**, **recall**, **F1-score**, and the **confusion matrix**.
+
+### Evaluation approach
+
+The main time-series evaluation uses a chronological **80/20 train-test split** and `TimeSeriesSplit`. Random splitting and ordinary K-Fold examples are demonstrations; they should not be interpreted as the primary time-series validation strategy.
+
+## Generated results
+
+The notebook creates the `Project_Results/` directory automatically. Depending on which notebook sections complete successfully, it can contain:
+
+- Cleaned datasets and data-quality summaries
+- Descriptive statistics and correlation outputs
+- PCA results
 - Model comparison tables and predictions
 - Classification reports and confusion matrices
 - Actual-versus-predicted and residual plots
 - Trend summaries and visualisations
-- Feature-importance results
-- TabM/TabFM experiment outputs
+- Feature-importance outputs
+- TabM / TabFM experiment outputs
 
-## 9. Notes and limitations
+## Limitations and notes
 
-- Results depend on the dataset, selected series, time period, and validation method.
-- The next recorded observation is not always the next calendar month.
-- Historical model performance does not guarantee future results or provide financial advice.
-- Consider precision, recall, F1-score, and the confusion matrix alongside classification accuracy.
-- Scaling and other learned preprocessing steps should be fitted on training data only.
-- TabM and TabFM are additional experiments; the main analysis does not depend on them.
+- Model results depend on the selected currency series, dataset period, preprocessing, and validation method.
+- The next recorded observation is not guaranteed to represent the next calendar month.
+- Historical model performance does not guarantee future predictive performance.
+- Exchange rates are affected by many external economic and geopolitical factors that may not be represented in the dataset.
+- For classification, review precision, recall, F1-score, and the confusion matrix rather than relying on accuracy alone.
+- Learned preprocessing steps, including scaling, should be fitted on training data only to avoid data leakage.
+- TabM and TabFM are additional experiments; the main analysis workflow does not depend on them.
+- The project is for educational and analytical purposes, not investment or trading advice.
 
 ## Project information
 
 - **Project:** Exchange Rate Data Analytics & Prediction
-- **Input:** `dataset.csv`
-- **Notebook:** `Final_project.ipynb`
-- **Environment:** Google Colab / Python
-- **Tools:** Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, XGBoost, PyTorch, TabM, and optional TabFM
 - **Author:** Syed Zohaib Ali
-- **Course / Institution:** DATA ANALYTICS /NED UNIVERSITY
+- **Course / Institution:** Data Analytics / NED University
+- **Notebook:** `Final_project.ipynb`
+- **Dataset:** `dataset.csv`
+- **Environment:** Google Colab / Python / Jupyter
+- **Core libraries:** Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, XGBoost, PyTorch, and TabM
+- **Optional experiment:** TabFM
